@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Run bootstrap workflow tests
+        if: hashFiles('package.json') == ''
+        run: node --test tests/*.test.mjs
+
+      - name: Install dependencies
+        if: hashFiles('package.json') != ''
+        run: npm ci
+
+      - name: Run test suite
+        if: hashFiles('package.json') != ''
+        run: npm test
+
+      - name: Run Astro type check
+        if: hashFiles('package.json') != ''
+        run: npx astro check
+
+      - name: Build site
+        if: hashFiles('package.json') != ''
+        run: npm run build
