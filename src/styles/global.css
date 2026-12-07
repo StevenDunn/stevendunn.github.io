@@ -466,6 +466,44 @@ article figcaption {
   opacity: 0.85;
 }
 
+/* Editorial Lists (About, Projects)
+   ========================================================================== */
+
+article ul.editorial-list {
+  list-style: none;
+  margin: 1.25rem 0 var(--space-section);
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.editorial-item {
+  padding: 1.125rem 0;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+.editorial-item + .editorial-item {
+  margin-top: 0;
+}
+
+.editorial-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.editorial-item-title {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
+.editorial-item-body {
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
 /* Contact Page
    ========================================================================== */
 

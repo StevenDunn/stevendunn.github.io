@@ -1,10 +1,74 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  ABOUT_PARAGRAPHS,
+  CURRENT_PROJECTS,
+  FOCUS_AREAS,
+} from '../data/about';
+import { withBase } from '../utils/paths';
 ---
 
-<BaseLayout title="About" description="Background, technical focus areas, and current projects.">
-  <section class="page-section">
+<BaseLayout
+  title="About"
+  description="Personal background, technical focus areas, and current projects."
+>
+  <article class="page-section">
     <h1>About</h1>
-    <p class="muted">About page content coming soon.</p>
-  </section>
+    {ABOUT_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+
+    <h2>Technical Focus</h2>
+    <ul class="editorial-list">
+      {
+        FOCUS_AREAS.map((area) => (
+          <li class="editorial-item">
+            <h3 class="editorial-item-title">{area.title}</h3>
+            <p class="editorial-item-body">{area.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Current Projects</h2>
+    <ul class="editorial-list">
+      {
+        CURRENT_PROJECTS.map((project) => {
+          const isExternal = project.href ? /^https:\/\//i.test(project.href) : false;
+          const resolvedHref = project.href
+            ? isExternal
+              ? project.href
+              : withBase(project.href)
+            : undefined;
+          return (
+            <li class="editorial-item">
+              <div class="editorial-item-header">
+                <h3 class="editorial-item-title">
+                  {resolvedHref ? (
+                    <a
+                      href={resolvedHref}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                    >
+                      {project.name}
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
+                <span class="mono muted">{project.status}</span>
+              </div>
+              <p class="editorial-item-body">{project.description}</p>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <hr />
+
+    <p class="muted">
+      For a chronological overview of my work, see my{' '}
+      <a href={withBase('resume/')}>resume</a>. If you would like to connect, visit
+      the <a href={withBase('contact/')}>contact page</a>.
+    </p>
+  </article>
 </BaseLayout>
