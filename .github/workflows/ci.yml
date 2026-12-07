@@ -24,23 +24,16 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
-
-      - name: Run bootstrap workflow tests
-        if: hashFiles('package.json') == ''
-        run: node --test tests/*.test.mjs
+          cache: npm
 
       - name: Install dependencies
-        if: hashFiles('package.json') != ''
         run: npm ci
 
       - name: Run test suite
-        if: hashFiles('package.json') != ''
         run: npm test
 
       - name: Run Astro type check
-        if: hashFiles('package.json') != ''
         run: npx astro check
 
       - name: Build site
-        if: hashFiles('package.json') != ''
         run: npm run build
