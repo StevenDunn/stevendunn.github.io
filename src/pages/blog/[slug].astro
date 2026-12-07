@@ -63,11 +63,16 @@ const tocHeadings = buildTocHeadings(headings);
 
       {post.data.tags.length > 0 && (
         <ul class="tag-list" aria-label="Tags">
-          {post.data.tags.map((tag) => (
-            <li>
-              <span class="tag">#{normalizeTag(tag)}</span>
-            </li>
-          ))}
+          {post.data.tags.map((tag) => {
+            const normalized = normalizeTag(tag);
+            return (
+              <li>
+                <a class="tag" href={withBase(`tags/${normalized}/`)}>
+                  #{normalized}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       )}
     </header>

@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags, filterVisiblePosts } from '../../utils/blog';
+import { withBase } from '../../utils/paths';
+
+const allPosts = await getCollection('blog');
+const visiblePosts = filterVisiblePosts(allPosts, import.meta.env.DEV);
+const tags = collectTags(visiblePosts);
+---
+
+<BaseLayout title="Tags" description="Browse technical essays by topic.">
+  <section class="page-section">
+    <div class="archive-header">
+      <h1>Tags</h1>
+      <a class="mono muted" href={withBase('/')}>&larr; All posts</a>
+    </div>
+
+    {
+      tags.length === 0 ? (
+        <p class="muted">No tags available yet.</p>
+      ) : (
+        <ul class="tag-archive-list">
+          {tags.map(({ tag, count }) => (
+            <li class="tag-archive-row">
+              <a class="tag" href={withBase(`tags/${tag}/`)}>
+                #{tag}
+              </a>
+              <span class="mono tabular-nums muted">
+                {count} {count === 1 ? 'post' : 'posts'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</BaseLayout>

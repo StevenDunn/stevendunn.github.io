@@ -637,6 +637,45 @@ article figcaption {
   color: var(--accent);
 }
 
+.archive-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.archive-header h1 {
+  margin-bottom: 0.25rem;
+}
+
+.archive-count {
+  margin: 0;
+}
+
+.archive-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag-archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.tag-archive-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
 /* Editorial Lists (About, Projects)
    ========================================================================== */
 

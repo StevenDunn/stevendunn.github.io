@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  collectTags,
+  estimateReadingTime,
+  filterPostsByTag,
+  filterVisiblePosts,
+  formatPostDate,
+  formatReadingTime,
+  normalizeTag,
+  sortPostsByDateDesc,
+} from '../../utils/blog';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const visiblePosts = sortPostsByDateDesc(
+    filterVisiblePosts(allPosts, import.meta.env.DEV),
+  );
+  const tags = collectTags(visiblePosts);
+
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: filterPostsByTag(visiblePosts, tag),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`#${tag}`}
+  description={`Posts tagged #${tag}.`}
+>
+  <section class="page-section">
+    <div class="archive-header">
+      <div>
+        <h1>#{tag}</h1>
+        <p class="mono tabular-nums muted archive-count">
+          {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+        </p>
+      </div>
+      <div class="archive-links mono">
+        <a href={withBase('tags/')}>All tags</a>
+        <span class="muted" aria-hidden="true">&middot;</span>
+        <a href={withBase('/')}>All posts</a>
+      </div>
+    </div>
+
+    <ul class="post-list">
+      {
+        posts.map((post) => {
+          const minutes = estimateReadingTime(post.body);
+          return (
+            <li class="post-list-item">
+              <div class="post-meta mono tabular-nums muted">
+                <time datetime={formatPostDate(post.data.date)}>
+                  {formatPostDate(post.data.date)}
+                </time>
+                <span aria-hidden="true">&middot;</span>
+                <span>{formatReadingTime(minutes)}</span>
+                {post.data.draft && (
+                  <>
+                    <span aria-hidden="true">&middot;</span>
+                    <span class="draft-badge">draft</span>
+                  </>
+                )}
+              </div>
+
+              <h2 class="post-list-title">
+                <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
+              </h2>
+
+              <p class="post-list-summary">{post.data.description}</p>
+
+              {post.data.tags.length > 0 && (
+                <ul class="tag-list" aria-label="Tags">
+                  {post.data.tags.map((rawTag) => {
+                    const normalized = normalizeTag(rawTag);
+                    return (
+                      <li>
+                        <a
+                          class="tag"
+                          href={withBase(`tags/${normalized}/`)}
+                          aria-current={normalized === tag ? 'page' : undefined}
+                        >
+                          #{normalized}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</BaseLayout>
