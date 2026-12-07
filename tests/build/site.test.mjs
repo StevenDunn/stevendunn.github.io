@@ -94,4 +94,13 @@ describe('Built site shell and internal links', () => {
     assert.match(contactHtml, /https:\/\/www\.linkedin\.com\/in\/stevendunn/);
     assert.match(contactHtml, /mailto:/);
   });
+
+  it('renders the about page with background, technical focus, current projects, and internal links', () => {
+    const aboutHtml = readFileSync(join(distDir, 'about/index.html'), 'utf8');
+    assert.match(aboutHtml, /<h1[^>]*>About<\/h1>/);
+    assert.match(aboutHtml, /<h2[^>]*>Technical Focus<\/h2>/);
+    assert.match(aboutHtml, /<h2[^>]*>Current Projects<\/h2>/);
+    assert.match(aboutHtml, /href="\/resume\/"/);
+    assert.match(aboutHtml, /href="\/contact\/"/);
+  });
 });
