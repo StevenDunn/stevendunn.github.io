@@ -466,6 +466,42 @@ article figcaption {
   opacity: 0.85;
 }
 
+/* Contact Page
+   ========================================================================== */
+
+.contact-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.contact-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+.contact-value {
+  overflow-wrap: anywhere;
+}
+
 /* Print Rules
    ========================================================================== */
 
@@ -510,5 +546,10 @@ article figcaption {
 
   h1 {
     font-size: 1.875rem;
+  }
+
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }
