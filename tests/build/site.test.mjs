@@ -118,4 +118,25 @@ describe('Built site shell and internal links', () => {
     const pdfHeader = readFileSync(pdfPath, 'utf8').slice(0, 5);
     assert.equal(pdfHeader, '%PDF-', 'dist/resume.pdf should be a valid PDF');
   });
+
+  it('renders blog index and published posts while excluding drafts from production output', () => {
+    const homeHtml = readFileSync(join(distDir, 'index.html'), 'utf8');
+    assert.match(homeHtml, /Designing a Digital Paper Tech Blog/);
+    assert.match(homeHtml, /Zero-Dependency Testing with Node/);
+    assert.doesNotMatch(homeHtml, /_style-guide/, 'Draft style guide must not be linked on home page');
+    assert.doesNotMatch(homeHtml, /Editorial Style Guide/, 'Draft title must not appear in prod index');
+
+    assert.equal(
+      existsSync(join(distDir, 'blog/_style-guide/index.html')),
+      false,
+      'Draft post must not be built in production',
+    );
+
+    const postHtml = readFileSync(join(distDir, 'blog/hello-world/index.html'), 'utf8');
+    assert.match(postHtml, /<article\b/);
+    assert.match(postHtml, /class="astro-code/);
+    assert.match(postHtml, /class="post-toc"/, 'Longer post should include Table of Contents');
+    assert.match(postHtml, /class="post-nav"/, 'Post should include previous/next navigation');
+    assert.match(postHtml, /href="\/blog\/testing-with-node-test\/"/);
+  });
 });

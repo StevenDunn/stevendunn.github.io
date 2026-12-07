@@ -1,12 +1,76 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  estimateReadingTime,
+  filterVisiblePosts,
+  formatPostDate,
+  formatReadingTime,
+  normalizeTag,
+  sortPostsByDateDesc,
+} from '../utils/blog';
+import { withBase } from '../utils/paths';
+
+const allPosts = await getCollection('blog');
+const posts = sortPostsByDateDesc(
+  filterVisiblePosts(allPosts, import.meta.env.DEV),
+);
 ---
 
 <BaseLayout>
-  <section class="page-section">
-    <h1>Blog</h1>
-    <p class="muted">
-      Technical writing and essays are coming soon.
+  <section class="home-intro">
+    <p>
+      I am Steven Dunn, a software engineer writing about backend systems,
+      developer tooling, and pragmatic architecture. This is a quiet technical
+      notebook built around long-form essays and working code.
     </p>
+  </section>
+
+  <section class="page-section" aria-labelledby="writing-heading">
+    <h1 id="writing-heading" class="visually-hidden">Writing</h1>
+    {
+      posts.length === 0 ? (
+        <p class="muted">No posts published yet.</p>
+      ) : (
+        <ul class="post-list">
+          {posts.map((post) => {
+            const minutes = estimateReadingTime(post.body);
+            return (
+              <li class="post-list-item">
+                <div class="post-meta mono tabular-nums muted">
+                  <time datetime={formatPostDate(post.data.date)}>
+                    {formatPostDate(post.data.date)}
+                  </time>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{formatReadingTime(minutes)}</span>
+                  {post.data.draft && (
+                    <>
+                      <span aria-hidden="true">&middot;</span>
+                      <span class="draft-badge">draft</span>
+                    </>
+                  )}
+                </div>
+
+                <h2 class="post-list-title">
+                  <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
+                </h2>
+
+                <p class="post-list-summary">{post.data.description}</p>
+
+                {post.data.tags.length > 0 && (
+                  <ul class="tag-list" aria-label="Tags">
+                    {post.data.tags.map((tag) => (
+                      <li>
+                        <span class="tag">#{normalizeTag(tag)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
   </section>
 </BaseLayout>

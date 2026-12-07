@@ -1,0 +1,141 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  buildTocHeadings,
+  estimateReadingTime,
+  filterVisiblePosts,
+  formatPostDate,
+  formatReadingTime,
+  getAdjacentPosts,
+  normalizeTag,
+  sortPostsByDateDesc,
+} from '../../utils/blog';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const visible = sortPostsByDateDesc(
+    filterVisiblePosts(allPosts, import.meta.env.DEV),
+  );
+
+  return visible.map((post) => {
+    const adjacent = getAdjacentPosts(visible, post.id);
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        previousPost: adjacent.previous,
+        nextPost: adjacent.next,
+      },
+    };
+  });
+}
+
+const { post, previousPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const readingTime = formatReadingTime(estimateReadingTime(post.body));
+const formattedDate = formatPostDate(post.data.date);
+const tocHeadings = buildTocHeadings(headings);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+>
+  <article class="post-article">
+    <header class="post-header">
+      <div class="post-meta mono tabular-nums muted">
+        <time datetime={formattedDate}>{formattedDate}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{readingTime}</span>
+        {post.data.draft && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span class="draft-badge">draft</span>
+          </>
+        )}
+      </div>
+
+      <h1>{post.data.title}</h1>
+      <p class="post-description muted">{post.data.description}</p>
+
+      {post.data.tags.length > 0 && (
+        <ul class="tag-list" aria-label="Tags">
+          {post.data.tags.map((tag) => (
+            <li>
+              <span class="tag">#{normalizeTag(tag)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    {tocHeadings.length > 0 && (
+      <nav class="post-toc" aria-label="Table of contents">
+        <p class="post-toc-title mono muted">Contents</p>
+        <ol class="post-toc-list">
+          {tocHeadings.map((heading) => (
+            <li class={heading.depth === 3 ? 'toc-depth-3' : 'toc-depth-2'}>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <div class="post-body">
+      <Content />
+    </div>
+
+    {(previousPost || nextPost) && (
+      <nav class="post-nav" aria-label="Post navigation">
+        <div class="post-nav-slot">
+          {previousPost && (
+            <a class="post-nav-link" href={withBase(`blog/${previousPost.id}/`)}>
+              <span class="mono muted">&larr; Previous</span>
+              <span class="post-nav-title">{previousPost.data.title}</span>
+            </a>
+          )}
+        </div>
+        <div class="post-nav-slot post-nav-next">
+          {nextPost && (
+            <a class="post-nav-link" href={withBase(`blog/${nextPost.id}/`)}>
+              <span class="mono muted">Next &rarr;</span>
+              <span class="post-nav-title">{nextPost.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    )}
+  </article>
+
+  <script>
+    import { COPY_LABEL_IDLE, handleCopyClick } from '../../utils/code-copy';
+
+    const codeBlocks = document.querySelectorAll('.post-body pre');
+
+    for (const pre of codeBlocks) {
+      if (pre.parentElement?.classList.contains('code-block-wrapper')) continue;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy-button mono no-print';
+      button.textContent = COPY_LABEL_IDLE;
+      button.setAttribute('aria-label', 'Copy code to clipboard');
+
+      button.addEventListener('click', () => {
+        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        void handleCopyClick(text, button, navigator.clipboard);
+      });
+
+      wrapper.appendChild(button);
+    }
+  </script>
+</BaseLayout>
