@@ -103,4 +103,19 @@ describe('Built site shell and internal links', () => {
     assert.match(aboutHtml, /href="\/resume\/"/);
     assert.match(aboutHtml, /href="\/contact\/"/);
   });
+
+  it('renders a print-friendly resume page with a working /resume.pdf download link', () => {
+    const resumeHtml = readFileSync(join(distDir, 'resume/index.html'), 'utf8');
+    assert.match(resumeHtml, /<h1[^>]*>Resume<\/h1>/);
+    assert.match(resumeHtml, /class="resume-download[^"]*no-print[^"]*"/);
+    assert.match(resumeHtml, /href="\/resume\.pdf"/);
+    assert.match(resumeHtml, /<h2[^>]*>Experience<\/h2>/);
+    assert.match(resumeHtml, /<h2[^>]*>Technical Skills<\/h2>/);
+    assert.match(resumeHtml, /<h2[^>]*>Education<\/h2>/);
+
+    const pdfPath = join(distDir, 'resume.pdf');
+    assert.equal(existsSync(pdfPath), true, 'dist/resume.pdf should exist');
+    const pdfHeader = readFileSync(pdfPath, 'utf8').slice(0, 5);
+    assert.equal(pdfHeader, '%PDF-', 'dist/resume.pdf should be a valid PDF');
+  });
 });
