@@ -434,6 +434,11 @@ article th {
   color: var(--text-muted);
 }
 
+article th code,
+article td code {
+  white-space: nowrap;
+}
+
 /* Images & Figures */
 article img {
   display: block;
@@ -456,13 +461,19 @@ article figcaption {
 }
 
 /* Tags */
-.tag-list {
+.tag-list,
+article ul.tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 0.75rem;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.tag-list li,
+article .tag-list li + li {
+  margin-top: 0;
 }
 
 .tag {
