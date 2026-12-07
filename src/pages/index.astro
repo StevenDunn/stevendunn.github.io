@@ -1,18 +1,12 @@
 ---
-const title = 'Steven Dunn';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>Site scaffold initialized.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section class="page-section">
+    <h1>Blog</h1>
+    <p class="muted">
+      Technical writing and essays are coming soon.
+    </p>
+  </section>
+</BaseLayout>
