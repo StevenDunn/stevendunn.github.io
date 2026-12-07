@@ -139,4 +139,31 @@ describe('Built site shell and internal links', () => {
     assert.match(postHtml, /class="post-nav"/, 'Post should include previous/next navigation');
     assert.match(postHtml, /href="\/blog\/testing-with-node-test\/"/);
   });
+
+  it('generates tag archive pages and RSS feed while excluding draft posts and draft-only tags', () => {
+    assert.equal(existsSync(join(distDir, 'tags/index.html')), true);
+    assert.equal(existsSync(join(distDir, 'tags/architecture/index.html')), true);
+    assert.equal(existsSync(join(distDir, 'tags/devops/index.html')), true);
+    assert.equal(existsSync(join(distDir, 'tags/web/index.html')), true);
+    assert.equal(
+      existsSync(join(distDir, 'tags/python/index.html')),
+      false,
+      'Tag used only on draft _style-guide.md must not be built in production',
+    );
+
+    const archTagHtml = readFileSync(join(distDir, 'tags/architecture/index.html'), 'utf8');
+    assert.match(archTagHtml, /#architecture/);
+    assert.match(archTagHtml, /Designing a Digital Paper Tech Blog/);
+    assert.match(archTagHtml, /Zero-Dependency Testing with Node/);
+
+    const rssPath = join(distDir, 'rss.xml');
+    assert.equal(existsSync(rssPath), true, 'dist/rss.xml should exist');
+    const rssXml = readFileSync(rssPath, 'utf8');
+    assert.match(rssXml, /<rss\b/);
+    assert.match(rssXml, /<channel>/);
+    assert.match(rssXml, /Designing a Digital Paper Tech Blog/);
+    assert.match(rssXml, /Zero-Dependency Testing with Node/);
+    assert.doesNotMatch(rssXml, /_style-guide/, 'RSS feed must exclude draft posts');
+    assert.doesNotMatch(rssXml, /Editorial Style Guide/, 'RSS feed must exclude draft titles');
+  });
 });

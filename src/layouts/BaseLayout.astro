@@ -33,6 +33,12 @@ const currentYear = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="author" content={SITE.author} />
     <link rel="canonical" href={canonicalUrl.href} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href={withBase('rss.xml')}
+    />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
@@ -145,6 +151,8 @@ const currentYear = new Date().getFullYear();
       <div class="container site-footer-inner">
         <span class="tabular-nums">&copy; {currentYear} {SITE.author}</span>
         <div class="site-footer-links">
+          <a href={withBase('tags/')}>Tags</a>
+          <a href={withBase('rss.xml')}>RSS</a>
           <a href={withBase('contact/')}>Contact</a>
         </div>
       </div>
