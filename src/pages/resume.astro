@@ -1,10 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESUME } from '../data/resume';
+import { withBase } from '../utils/paths';
+
+const pdfHref = withBase(RESUME.pdfPath);
 ---
 
-<BaseLayout title="Resume" description="Professional experience, technical skills, and education.">
-  <section class="page-section">
-    <h1>Resume</h1>
-    <p class="muted">Resume content coming soon.</p>
-  </section>
+<BaseLayout
+  title="Resume"
+  description="Professional experience, technical skills, and education."
+>
+  <article class="resume-page">
+    <div class="resume-header">
+      <div>
+        <h1>Resume</h1>
+        <p class="resume-subtitle mono muted">
+          {RESUME.headline} &middot; {RESUME.location}
+        </p>
+      </div>
+      <a
+        class="resume-download mono no-print"
+        href={pdfHref}
+        download
+      >
+        Download PDF
+      </a>
+    </div>
+
+    <div class="print-only resume-print-meta">
+      <strong>{RESUME.name}</strong> &middot; {RESUME.headline} &middot; https://stevendunn.github.io
+    </div>
+
+    <p class="resume-summary">{RESUME.summary}</p>
+
+    <section class="resume-section">
+      <h2>Experience</h2>
+      <div class="resume-entries">
+        {
+          RESUME.experience.map((entry) => (
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <div>
+                  <h3 class="resume-role">{entry.role}</h3>
+                  <p class="resume-org muted">
+                    {entry.company} &middot; {entry.location}
+                  </p>
+                </div>
+                <span class="resume-period mono tabular-nums muted">
+                  {entry.period}
+                </span>
+              </div>
+              <ul class="resume-highlights">
+                {entry.highlights.map((bullet) => <li>{bullet}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Technical Skills</h2>
+      <dl class="resume-skills">
+        {
+          RESUME.skills.map((group) => (
+            <div class="resume-skill-row">
+              <dt class="mono muted">{group.category}</dt>
+              <dd>{group.items.join(', ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="resume-section">
+      <h2>Education</h2>
+      <div class="resume-entries">
+        {
+          RESUME.education.map((edu) => (
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <div>
+                  <h3 class="resume-role">{edu.degree}</h3>
+                  <p class="resume-org muted">{edu.institution}</p>
+                </div>
+                <span class="resume-period mono tabular-nums muted">
+                  {edu.period}
+                </span>
+              </div>
+              {edu.details && <p class="resume-edu-details">{edu.details}</p>}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </article>
 </BaseLayout>
