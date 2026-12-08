@@ -17,19 +17,24 @@ export const ABOUT_PARAGRAPHS: readonly string[] = [
 
 export const FOCUS_AREAS: readonly FocusArea[] = [
   {
-    title: 'Systems & Backend Architecture',
+    title: 'Build Infrastructure & Release Engineering',
     summary:
-      'Designing durable services, predictable data pipelines, and clear operational boundaries with minimal moving parts.',
+      'Scaling CI/CD pipelines, multi-platform packaging, and artifact retention across large distributed teams—using GitHub Actions, Git, and Perforce to keep builds fast and predictable.',
   },
   {
-    title: 'Developer Tooling & Automation',
+    title: 'Cloud Infrastructure & IaC',
     summary:
-      'Building fast feedback loops—automated testing, reproducible CI/CD pipelines, and ergonomic CLI workflows.',
+      'Designing and operating AWS environments with Terraform and Docker, alongside ongoing work in Kubernetes and Linux/Windows administration.',
   },
   {
-    title: 'Reliability & Observability',
+    title: 'Developer Tooling & Bottleneck Removal',
     summary:
-      'Instrumenting software so failure modes are legible, debugging is calm, and incident recovery is repeatable.',
+      'Auditing engineering workflows to cut friction and slow feedback loops—from pre-submit triggers, linters, and build-metadata services to package telemetry pipelines and operational runbooks.',
+  },
+  {
+    title: 'Python Automation & AI-Assisted Workflows',
+    summary:
+      'Building automated analytics pipelines, API integrations, and pragmatic LLM-assisted tooling (Python, SQL, Claude Code, LLM APIs) for business clients through Wingra Works, LLC.',
   },
 ] as const;
 
@@ -40,12 +45,6 @@ export const CURRENT_PROJECTS: readonly ProjectItem[] = [
     description:
       'This site—a fast, Markdown-driven technical notebook built with Astro 7, vanilla CSS, and zero client-side frameworks.',
     href: 'https://github.com/StevenDunn/stevendunn.github.io',
-  },
-  {
-    name: 'Systems Engineering Notes',
-    status: 'ongoing',
-    description:
-      'Long-form essays and working code samples exploring distributed systems patterns, Python internals, and pragmatic DevOps.',
   },
 ] as const;
 

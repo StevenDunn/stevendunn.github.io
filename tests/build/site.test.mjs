@@ -108,7 +108,12 @@ describe('Built site shell and internal links', () => {
     const aboutHtml = readFileSync(join(distDir, 'about/index.html'), 'utf8');
     assert.match(aboutHtml, /<h1[^>]*>About<\/h1>/);
     assert.match(aboutHtml, /<h2[^>]*>Technical Focus<\/h2>/);
+    assert.match(aboutHtml, /Build Infrastructure &amp; Release Engineering/);
+    assert.match(aboutHtml, /Cloud Infrastructure &amp; IaC/);
+    assert.match(aboutHtml, /Developer Tooling &amp; Bottleneck Removal/);
+    assert.match(aboutHtml, /Python Automation &amp; AI-Assisted Workflows/);
     assert.match(aboutHtml, /<h2[^>]*>Current Projects<\/h2>/);
+    assert.doesNotMatch(aboutHtml, /Systems Engineering Notes/);
     assert.match(aboutHtml, /href="\/resume\/"/);
     assert.match(aboutHtml, /href="\/contact\/"/);
   });
