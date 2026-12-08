@@ -1,4 +1,4 @@
-export type ContactIcon = 'github' | 'linkedin' | 'email';
+export type ContactIcon = 'github' | 'linkedin' | 'x' | 'email';
 
 export interface ContactLink {
   id: ContactIcon;
@@ -9,7 +9,7 @@ export interface ContactLink {
 }
 
 export const CONTACT_INTRO =
-  'The easiest way to reach me is by email for longer conversations, or through GitHub and LinkedIn for engineering work and professional inquiries. I keep this page static and form-free.';
+  'The easiest way to reach me is by email, especially for longer conversations, or through GitHub and LinkedIn for engineering work and professional inquiries. My X account is personal, though I try to keep it free of the worst sort of political, religious, and social commentary.';
 
 export const CONTACT_LINKS: readonly ContactLink[] = [
   {
@@ -22,15 +22,22 @@ export const CONTACT_LINKS: readonly ContactLink[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    display: 'linkedin.com/in/stevendunn',
-    href: 'https://www.linkedin.com/in/stevendunn',
+    display: 'linkedin.com/in/stevenadunn',
+    href: 'https://www.linkedin.com/in/stevenadunn',
+    external: true,
+  },
+  {
+    id: 'x',
+    label: 'X',
+    display: 'x.com/steven_a_dunn',
+    href: 'https://x.com/steven_a_dunn',
     external: true,
   },
   {
     id: 'email',
     label: 'Email',
-    display: 'hello@stevendunn.dev',
-    href: 'mailto:hello@stevendunn.dev',
+    display: 'stevendunn@gmail.com',
+    href: 'mailto:stevendunn@gmail.com',
     external: false,
   },
 ] as const;

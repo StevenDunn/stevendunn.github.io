@@ -86,13 +86,14 @@ describe('Built site shell and internal links', () => {
     }
   });
 
-  it('renders a static, form-free contact page with GitHub, LinkedIn, and Email links', () => {
+  it('renders a static, form-free contact page with GitHub, LinkedIn, X, and Email links', () => {
     const contactHtml = readFileSync(join(distDir, 'contact/index.html'), 'utf8');
     assert.doesNotMatch(contactHtml, /<form\b/i, 'Contact page must not include a form');
     assert.match(contactHtml, /class="contact-list"/);
     assert.match(contactHtml, /https:\/\/github\.com\/StevenDunn/);
-    assert.match(contactHtml, /https:\/\/www\.linkedin\.com\/in\/stevendunn/);
-    assert.match(contactHtml, /mailto:/);
+    assert.match(contactHtml, /https:\/\/www\.linkedin\.com\/in\/stevenadunn/);
+    assert.match(contactHtml, /https:\/\/x\.com\/steven_a_dunn/);
+    assert.match(contactHtml, /mailto:stevendunn@gmail\.com/);
   });
 
   it('renders the about page with background, technical focus, current projects, and internal links', () => {
