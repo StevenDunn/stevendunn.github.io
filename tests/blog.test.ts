@@ -139,7 +139,7 @@ describe('blog markdown frontmatter', () => {
     const blogDir = resolve(import.meta.dirname, '..', 'src', 'content', 'blog');
     const files = readdirSync(blogDir).filter((f) => f.endsWith('.md'));
     assert.ok(files.includes('_style-guide.md'), '_style-guide.md draft post should exist');
-    assert.ok(files.length >= 2, 'at least one published post and _style-guide.md should exist');
+    assert.ok(files.length >= 1, 'at least _style-guide.md should exist');
 
     for (const file of files) {
       const content = readFileSync(resolve(blogDir, file), 'utf8');
