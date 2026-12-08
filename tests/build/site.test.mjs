@@ -57,6 +57,14 @@ describe('Built site shell and internal links', () => {
       assert.match(html, /prefers-color-scheme: dark/, `${file} missing FOWT theme script`);
       assert.match(html, /id="theme-toggle"/, `${file} missing theme toggle button`);
 
+      const footerMatch = html.match(/<footer\b[\s\S]*?<\/footer>/);
+      assert.ok(footerMatch, `${file} missing footer block`);
+      assert.doesNotMatch(
+        footerMatch[0],
+        /href="\/contact\/"/,
+        `${file} footer must not duplicate the Contact link from top nav`,
+      );
+
       for (const match of html.matchAll(hrefRegex)) {
         const href = match[1];
         if (
