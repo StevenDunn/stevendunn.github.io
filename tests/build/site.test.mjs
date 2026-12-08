@@ -118,14 +118,21 @@ describe('Built site shell and internal links', () => {
     assert.match(resumeHtml, /<h1[^>]*>Resume<\/h1>/);
     assert.match(resumeHtml, /class="resume-download[^"]*no-print[^"]*"/);
     assert.match(resumeHtml, /href="\/resume\.pdf"/);
-    assert.match(resumeHtml, /<h2[^>]*>Experience<\/h2>/);
     assert.match(resumeHtml, /<h2[^>]*>Technical Skills<\/h2>/);
+    assert.match(resumeHtml, /<h2[^>]*>Professional Experience<\/h2>/);
+    assert.match(resumeHtml, /<h2[^>]*>Earlier Experience<\/h2>/);
+    assert.match(resumeHtml, /<h2[^>]*>Certifications<\/h2>/);
     assert.match(resumeHtml, /<h2[^>]*>Education<\/h2>/);
+    assert.match(resumeHtml, /Wingra Works, LLC/);
+    assert.match(resumeHtml, /Raven Software/);
+    assert.match(resumeHtml, /Terraform Associate \(004\)/);
+    assert.match(resumeHtml, /University of Iowa/);
 
     const pdfPath = join(distDir, 'resume.pdf');
     assert.equal(existsSync(pdfPath), true, 'dist/resume.pdf should exist');
     const pdfHeader = readFileSync(pdfPath, 'utf8').slice(0, 5);
     assert.equal(pdfHeader, '%PDF-', 'dist/resume.pdf should be a valid PDF');
+    assert.ok(statSync(pdfPath).size > 10_000, 'dist/resume.pdf should be the full resume PDF');
   });
 
   it('renders blog index and published posts while excluding drafts from production output', () => {
