@@ -6,7 +6,7 @@ export interface NavItem {
 export const SITE = {
   title: 'Release Notes',
   description:
-    'Personal technical blog and profile — essays on software engineering, systems, and architecture.',
+    'Release Notes by Steven Dunn — writing on platform engineering, CI/CD, cloud infrastructure, and developer tooling.',
   author: 'Steven Dunn',
   locale: 'en_US',
 } as const;

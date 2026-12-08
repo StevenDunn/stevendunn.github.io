@@ -147,6 +147,10 @@ describe('Built site shell and internal links', () => {
   it('renders blog index and published posts while excluding drafts from production output', () => {
     const homeHtml = readFileSync(join(distDir, 'index.html'), 'utf8');
     assert.match(homeHtml, /<title>Release Notes<\/title>/);
+    assert.match(
+      homeHtml,
+      /Release Notes by Steven Dunn — writing on platform engineering, CI\/CD, cloud infrastructure, and developer tooling\./,
+    );
     assert.match(homeHtml, /class="site-title"[^>]*>Release Notes<\/a>/);
     assert.match(homeHtml, /Designing a Digital Paper Tech Blog/);
     assert.match(homeHtml, /Zero-Dependency Testing with Node/);
@@ -189,6 +193,10 @@ describe('Built site shell and internal links', () => {
     assert.match(rssXml, /<rss\b/);
     assert.match(rssXml, /<channel>/);
     assert.match(rssXml, /<title>Release Notes<\/title>/);
+    assert.match(
+      rssXml,
+      /<description>Release Notes by Steven Dunn — writing on platform engineering, CI\/CD, cloud infrastructure, and developer tooling\.<\/description>/,
+    );
     assert.match(rssXml, /Designing a Digital Paper Tech Blog/);
     assert.match(rssXml, /Zero-Dependency Testing with Node/);
     assert.doesNotMatch(rssXml, /_style-guide/, 'RSS feed must exclude draft posts');
