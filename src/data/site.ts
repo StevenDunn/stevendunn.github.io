@@ -4,7 +4,7 @@ export interface NavItem {
 }
 
 export const SITE = {
-  title: 'Steven Dunn',
+  title: 'Release Notes',
   description:
     'Personal technical blog and profile — essays on software engineering, systems, and architecture.',
   author: 'Steven Dunn',
