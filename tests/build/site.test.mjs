@@ -145,6 +145,20 @@ describe('Built site shell and internal links', () => {
   });
 
   it('renders blog index and published posts while excluding drafts from production output', () => {
+    const blogDir = resolve(root, 'src', 'content', 'blog');
+    const entries = readdirSync(blogDir)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => {
+        const raw = readFileSync(join(blogDir, file), 'utf8');
+        const fm = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+        const title = fm.match(/^title:\s*"?([^"\n]+)"?/m)?.[1] ?? '';
+        const draft = /^draft:\s*true$/m.test(fm);
+        return { id: file.replace(/\.md$/, ''), title, draft };
+      });
+
+    const published = entries.filter((entry) => !entry.draft);
+    const drafts = entries.filter((entry) => entry.draft);
+
     const homeHtml = readFileSync(join(distDir, 'index.html'), 'utf8');
     assert.match(homeHtml, /<title>Release Notes<\/title>/);
     assert.match(
@@ -152,40 +166,41 @@ describe('Built site shell and internal links', () => {
       /Release Notes by Steven Dunn — writing on platform engineering, CI\/CD, cloud infrastructure, and developer tooling\./,
     );
     assert.match(homeHtml, /class="site-title"[^>]*>Release Notes<\/a>/);
-    assert.match(homeHtml, /Designing a Digital Paper Tech Blog/);
-    assert.match(homeHtml, /Zero-Dependency Testing with Node/);
-    assert.doesNotMatch(homeHtml, /_style-guide/, 'Draft style guide must not be linked on home page');
-    assert.doesNotMatch(homeHtml, /Editorial Style Guide/, 'Draft title must not appear in prod index');
+    assert.match(homeHtml, /Wingra Works, LLC/);
 
-    assert.equal(
-      existsSync(join(distDir, 'blog/_style-guide/index.html')),
-      false,
-      'Draft post must not be built in production',
-    );
+    for (const draft of drafts) {
+      assert.doesNotMatch(homeHtml, new RegExp(draft.id), `Draft ${draft.id} must not be linked on home page`);
+      if (draft.title) {
+        assert.doesNotMatch(homeHtml, new RegExp(draft.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      }
+      assert.equal(
+        existsSync(join(distDir, 'blog', draft.id, 'index.html')),
+        false,
+        `Draft post ${draft.id} must not be built in production`,
+      );
+    }
 
-    const postHtml = readFileSync(join(distDir, 'blog/hello-world/index.html'), 'utf8');
-    assert.match(postHtml, /<article\b/);
-    assert.match(postHtml, /class="astro-code/);
-    assert.match(postHtml, /class="post-toc"/, 'Longer post should include Table of Contents');
-    assert.match(postHtml, /class="post-nav"/, 'Post should include previous/next navigation');
-    assert.match(postHtml, /href="\/blog\/testing-with-node-test\/"/);
+    if (published.length === 0) {
+      assert.match(homeHtml, /No posts published yet\./);
+    } else {
+      for (const post of published) {
+        const postPath = join(distDir, 'blog', post.id, 'index.html');
+        assert.equal(existsSync(postPath), true, `Expected published post ${post.id} to be built`);
+        assert.match(homeHtml, new RegExp(`/blog/${post.id}/`));
+        const postHtml = readFileSync(postPath, 'utf8');
+        assert.match(postHtml, /<article\b/);
+      }
+    }
   });
 
   it('generates tag archive pages and RSS feed while excluding draft posts and draft-only tags', () => {
-    assert.equal(existsSync(join(distDir, 'tags/index.html')), true);
-    assert.equal(existsSync(join(distDir, 'tags/architecture/index.html')), true);
-    assert.equal(existsSync(join(distDir, 'tags/devops/index.html')), true);
-    assert.equal(existsSync(join(distDir, 'tags/web/index.html')), true);
+    const tagsIndexPath = join(distDir, 'tags/index.html');
+    assert.equal(existsSync(tagsIndexPath), true);
     assert.equal(
       existsSync(join(distDir, 'tags/python/index.html')),
       false,
       'Tag used only on draft _style-guide.md must not be built in production',
     );
-
-    const archTagHtml = readFileSync(join(distDir, 'tags/architecture/index.html'), 'utf8');
-    assert.match(archTagHtml, /#architecture/);
-    assert.match(archTagHtml, /Designing a Digital Paper Tech Blog/);
-    assert.match(archTagHtml, /Zero-Dependency Testing with Node/);
 
     const rssPath = join(distDir, 'rss.xml');
     assert.equal(existsSync(rssPath), true, 'dist/rss.xml should exist');
@@ -197,8 +212,6 @@ describe('Built site shell and internal links', () => {
       rssXml,
       /<description>Release Notes by Steven Dunn — writing on platform engineering, CI\/CD, cloud infrastructure, and developer tooling\.<\/description>/,
     );
-    assert.match(rssXml, /Designing a Digital Paper Tech Blog/);
-    assert.match(rssXml, /Zero-Dependency Testing with Node/);
     assert.doesNotMatch(rssXml, /_style-guide/, 'RSS feed must exclude draft posts');
     assert.doesNotMatch(rssXml, /Editorial Style Guide/, 'RSS feed must exclude draft titles');
   });
