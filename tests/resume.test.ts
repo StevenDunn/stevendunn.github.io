@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import { RESUME, validateResumeData, type ResumeData } from '../src/data/resume.ts';
 
 describe('resume data', () => {
-  it('contains valid experience, skills, education, and PDF path', () => {
+  it('contains valid experience, earlier experience, skills, certifications, education, and PDF path', () => {
     assert.deepEqual(validateResumeData(RESUME), []);
+    assert.equal(RESUME.name, 'Steven A. Dunn');
     assert.equal(RESUME.pdfPath, 'resume.pdf');
-    assert.ok(RESUME.experience.length >= 2);
-    assert.ok(RESUME.skills.length >= 2);
-    assert.ok(RESUME.education.length >= 1);
+    assert.equal(RESUME.experience.length, 4);
+    assert.equal(RESUME.earlierExperience.length, 4);
+    assert.equal(RESUME.skills.length, 4);
+    assert.equal(RESUME.certifications.length, 3);
+    assert.equal(RESUME.education.length, 1);
   });
 
   it('reports validation errors for incomplete resume data', () => {
@@ -16,13 +19,16 @@ describe('resume data', () => {
       name: '',
       headline: '',
       location: '',
+      email: '',
       summary: '',
       pdfPath: 'resume.docx',
-      experience: [],
       skills: [],
+      experience: [],
+      earlierExperience: [],
+      certifications: [{ name: '', date: '' }],
       education: [],
     };
     const errors = validateResumeData(broken);
-    assert.equal(errors.length, 6);
+    assert.equal(errors.length, 8);
   });
 });

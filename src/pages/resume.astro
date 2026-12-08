@@ -8,7 +8,7 @@ const pdfHref = withBase(RESUME.pdfPath);
 
 <BaseLayout
   title="Resume"
-  description="Professional experience, technical skills, and education."
+  description="Professional experience, technical skills, certifications, and education for Steven A. Dunn."
 >
   <article class="resume-page">
     <div class="resume-header">
@@ -21,20 +21,34 @@ const pdfHref = withBase(RESUME.pdfPath);
       <a
         class="resume-download mono no-print"
         href={pdfHref}
-        download
+        download="Steven-A-Dunn-Resume.pdf"
       >
         Download PDF
       </a>
     </div>
 
     <div class="print-only resume-print-meta">
-      <strong>{RESUME.name}</strong> &middot; {RESUME.headline} &middot; https://stevendunn.github.io
+      <strong>{RESUME.name}</strong> &middot; {RESUME.headline} &middot; {RESUME.email} &middot; https://stevendunn.github.io
     </div>
 
     <p class="resume-summary">{RESUME.summary}</p>
 
     <section class="resume-section">
-      <h2>Experience</h2>
+      <h2>Technical Skills</h2>
+      <dl class="resume-skills">
+        {
+          RESUME.skills.map((group) => (
+            <div class="resume-skill-row">
+              <dt class="mono muted">{group.category}</dt>
+              <dd>{group.items.join(', ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="resume-section">
+      <h2>Professional Experience</h2>
       <div class="resume-entries">
         {
           RESUME.experience.map((entry) => (
@@ -60,17 +74,45 @@ const pdfHref = withBase(RESUME.pdfPath);
     </section>
 
     <section class="resume-section">
-      <h2>Technical Skills</h2>
-      <dl class="resume-skills">
+      <h2>Earlier Experience</h2>
+      <div class="resume-entries">
         {
-          RESUME.skills.map((group) => (
-            <div class="resume-skill-row">
-              <dt class="mono muted">{group.category}</dt>
-              <dd>{group.items.join(', ')}</dd>
+          RESUME.earlierExperience.map((entry) => (
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <div>
+                  <h3 class="resume-role">{entry.role}</h3>
+                  <p class="resume-org muted">
+                    {entry.company} &middot; {entry.location}
+                  </p>
+                </div>
+                <span class="resume-period mono tabular-nums muted">
+                  {entry.period}
+                </span>
+              </div>
+              <ul class="resume-highlights">
+                {entry.highlights.map((bullet) => <li>{bullet}</li>)}
+              </ul>
             </div>
           ))
         }
-      </dl>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Certifications</h2>
+      <ul class="resume-cert-list">
+        {
+          RESUME.certifications.map((cert) => (
+            <li class="resume-cert-row">
+              <span class="resume-cert-name">{cert.name}</span>
+              <span class="resume-period mono tabular-nums muted">
+                {cert.date}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="resume-section">
@@ -82,7 +124,9 @@ const pdfHref = withBase(RESUME.pdfPath);
               <div class="resume-entry-header">
                 <div>
                   <h3 class="resume-role">{edu.degree}</h3>
-                  <p class="resume-org muted">{edu.institution}</p>
+                  <p class="resume-org muted">
+                    {edu.institution} &middot; {edu.location}
+                  </p>
                 </div>
                 <span class="resume-period mono tabular-nums muted">
                   {edu.period}
