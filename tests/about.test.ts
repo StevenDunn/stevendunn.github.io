@@ -26,7 +26,7 @@ describe('about data', () => {
     );
     assert.deepEqual(
       CURRENT_PROJECTS.map((project) => project.name),
-      ['stevendunn.github.io'],
+      ['Wingra Works, LLC'],
     );
   });
 
