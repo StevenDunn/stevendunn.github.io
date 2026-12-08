@@ -38,4 +38,12 @@ describe('Warm Analog design tokens and layout guards', () => {
   it('hides navigation, footer, and download controls under @media print', () => {
     assert.match(css, /@media\s+print\s*\{[\s\S]*?\.site-header[\s\S]*?\.site-footer[\s\S]*?\.no-print[\s\S]*?display:\s*none\s*!important;/);
   });
+
+  it('uses refined title size and 10% reduced margin/spacing tokens', () => {
+    assert.match(css, /\.site-title\s*\{[\s\S]*?font-size:\s*1\.375rem;/);
+    assert.ok(css.includes('--measure: 75ch;'));
+    assert.ok(css.includes('--space-header-bottom: 3.6rem;'));
+    assert.ok(css.includes('--space-section: 2.7rem;'));
+    assert.ok(css.includes('--space-paragraph: 1.35rem;'));
+  });
 });
