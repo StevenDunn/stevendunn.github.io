@@ -14,8 +14,20 @@ describe('about data', () => {
       [],
     );
     assert.ok(ABOUT_PARAGRAPHS.length >= 2);
-    assert.ok(FOCUS_AREAS.length >= 2);
-    assert.ok(CURRENT_PROJECTS.length >= 1);
+    assert.equal(FOCUS_AREAS.length, 4);
+    assert.deepEqual(
+      FOCUS_AREAS.map((area) => area.title),
+      [
+        'Build Infrastructure & Release Engineering',
+        'Cloud Infrastructure & IaC',
+        'Developer Tooling & Bottleneck Removal',
+        'Python Automation & AI-Assisted Workflows',
+      ],
+    );
+    assert.deepEqual(
+      CURRENT_PROJECTS.map((project) => project.name),
+      ['Wingra Works, LLC'],
+    );
   });
 
   it('reports validation errors for empty sections and invalid project links', () => {

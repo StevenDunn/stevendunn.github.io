@@ -11,41 +11,39 @@ export interface ProjectItem {
 }
 
 export const ABOUT_PARAGRAPHS: readonly string[] = [
-  'I am Steven Dunn, a software engineer interested in reliable systems, clear technical writing, and simple tools that hold up under real-world load.',
-  'Over the years I have worked across backend services, developer infrastructure, and production operations. I prefer boring, inspectable architectures over unnecessary abstraction and spend much of my time refining workflows so small teams can ship with confidence.',
+  "I'm Steven Dunn, a Platform and DevOps engineer based in Madison, Wisconsin. For the past decade I've focused on build infrastructure, CI/CD, and release engineering—most recently supporting Call of Duty at Raven Software across a ~6,000-machine, multi-studio build farm, and earlier building cloud and studio infrastructure at Johnson Health Tech and Human Head Studios.",
+  'Today I run Wingra Works, LLC, where I build Python analytics pipelines, API integrations, and practical AI-assisted workflows for business clients. Across all of it, I tend to favor inspectable systems, fast feedback loops, and fixing operational bottlenecks over adding unnecessary layers.',
 ] as const;
 
 export const FOCUS_AREAS: readonly FocusArea[] = [
   {
-    title: 'Systems & Backend Architecture',
+    title: 'Build Infrastructure & Release Engineering',
     summary:
-      'Designing durable services, predictable data pipelines, and clear operational boundaries with minimal moving parts.',
+      'Scaling CI/CD pipelines, multi-platform packaging, and artifact retention across large distributed teams—using GitHub Actions, Git, and Perforce to keep builds fast and predictable.',
   },
   {
-    title: 'Developer Tooling & Automation',
+    title: 'Cloud Infrastructure & IaC',
     summary:
-      'Building fast feedback loops—automated testing, reproducible CI/CD pipelines, and ergonomic CLI workflows.',
+      'Designing and operating AWS environments with Terraform and Docker, alongside ongoing work in Kubernetes and Linux/Windows administration.',
   },
   {
-    title: 'Reliability & Observability',
+    title: 'Developer Tooling & Bottleneck Removal',
     summary:
-      'Instrumenting software so failure modes are legible, debugging is calm, and incident recovery is repeatable.',
+      'Auditing engineering workflows to cut friction and slow feedback loops—from pre-submit triggers, linters, and build-metadata services to package telemetry pipelines and operational runbooks.',
+  },
+  {
+    title: 'Python Automation & AI-Assisted Workflows',
+    summary:
+      'Building automated analytics pipelines, API integrations, and pragmatic LLM-assisted tooling (Python, SQL, Claude Code, LLM APIs) for business clients through Wingra Works, LLC.',
   },
 ] as const;
 
 export const CURRENT_PROJECTS: readonly ProjectItem[] = [
   {
-    name: 'stevendunn.github.io',
+    name: 'Wingra Works, LLC',
     status: 'active',
     description:
-      'This site—a fast, Markdown-driven technical notebook built with Astro 7, vanilla CSS, and zero client-side frameworks.',
-    href: 'https://github.com/StevenDunn/stevendunn.github.io',
-  },
-  {
-    name: 'Systems Engineering Notes',
-    status: 'ongoing',
-    description:
-      'Long-form essays and working code samples exploring distributed systems patterns, Python internals, and pragmatic DevOps.',
+      'Independent technical consulting—architecting automated analytics pipelines, API integrations, and AI-assisted workflows for business clients.',
   },
 ] as const;
 
